@@ -1,3 +1,7 @@
+# uav-forge
+
+EU rebrand of `mavlink/MAVSDK`. License: BSD-3-Clause.
+
 <img alt="MAVSDK" src="docs/assets/site/sdk_logo_full.png" width="400">
 
 [![Linux](https://github.com/mavlink/MAVSDK/actions/workflows/linux.yml/badge.svg?branch=main)](https://github.com/mavlink/MAVSDK/actions/workflows/linux.yml)
@@ -15,23 +19,7 @@ It aims to be:
 - Extensible (using the `MavlinkDirect` plugin, or the deprecated `MavlinkPassthrough` plugin).
 - Fully compliant with the MAVLink standard/definitions.
 
-The API for all languages is defined by the proto IDL ([proto files](https://github.com/mavlink/MAVSDK-Proto/tree/master/protos)), and the bindings are generated from it. This way each language gets an idiomatic API, using the tooling and syntax its users expect. For example, the Python library can be installed from PyPI using `pip`.
-
-There are two ways a language binds to MAVSDK:
-- **Directly**, by calling the C++ library through its C wrapper. This is what the C, Python and Kotlin bindings in this repository do, which means no extra process and no gRPC dependency.
-- **Over gRPC**, by talking to `mavsdk_server`, a process which exposes the API on a local port. The clients that live in their own repositories work this way.
-
-The C++ part consists of:
-- The [core library](https://github.com/mavlink/MAVSDK/tree/main/cpp/src/mavsdk/core) implementing the basic MAVLink communication.
-- The [plugin libraries](https://github.com/mavlink/MAVSDK/tree/main/cpp/src/mavsdk/plugins) implementing the MAVLink communication specific to a feature.
-- The [mavsdk_server](https://github.com/mavlink/MAVSDK/tree/main/cpp/src/mavsdk_server) implementing the gRPC server for the language clients.
-
-## Bindings in this repo
-
-These are built from the C++ library and released together with it:
-
-- [C](https://github.com/mavlink/MAVSDK/tree/main/c) - C wrapper (`libcmavsdk`), which the Python and Kotlin bindings build on.
-- [Python](https://github.com/mavlink/MAVSDK/tree/main/py/mavsdk) - [`mavsdk`](https://pypi.org/project/mavsdk/) on PyPI, with a synchronous API in `mavsdk` and an asyncio API in `mavsdk.asyncio`. Since v4 this replaces the gRPC-based MAVSDK-Python, see the [migration guide](https://mavsdk.mavlink.io/main/en/python/migration.html).
+The API for all languages is defined by the proto IDL ([proto files](https://github.com/mavlink/MAVSDK-Proto/tree/master/protos)), and the bindings are generated from it. This way each language gets an idiomatic API, using the tooling and syntax its users expect. For example, the Python library can be installed from PyPI using `pip`, and an asyncio API in `mavsdk.asyncio`. Since v4 this replaces the gRPC-based MAVSDK-Python, see the [migration guide](https://mavsdk.mavlink.io/main/en/python/migration.html).
 - [Kotlin](https://github.com/mavlink/MAVSDK/tree/main/kt) - Kotlin Multiplatform bindings for Android and desktop JVM, using [JNI](https://github.com/mavlink/MAVSDK/tree/main/jni).
 
 ## Repos
@@ -41,7 +29,7 @@ These are built from the C++ library and released together with it:
 - [MAVSDK-Python](https://github.com/mavlink/MAVSDK-Python) - gRPC-based MAVSDK client for Python (first released on PyPI 2019), published as [`mavsdk-grpc`](https://pypi.org/project/mavsdk-grpc/) since v4. For the binding in this repo, see above.
 - [MAVSDK-Swift](https://github.com/mavlink/MAVSDK-Swift) - MAVSDK client for Swift (used in production, first released 2018).
 - [MAVSDK-Java](https://github.com/mavlink/MAVSDK-Java) - MAVSDK client for Java (first released on MavenCentral in 2019).
-- [MAVSDK-Go](https://github.com/mavlink/MAVSDK-Go) - MAVSDK client for Go (work in progress).
+- [MAVSDK-Go](https://github.com/mavlink/MAVSDK-Go) - MAVSDK client for Go (workin progresss).
 - [MAVSDK-JavaScript](https://github.com/mavlink/MAVSDK-JavaScript) - MAVSDK client in JavaScript (proof of concept, 2019).
 - [MAVSDK-Rust](https://github.com/mavlink/MAVSDK-Rust) - MAVSDK client for Rust (proof of concept, 2019).
 - [MAVSDK-CSharp](https://github.com/mavlink/MAVSDK-CSharp) - MAVSDK client for CSharp (proof of concept, 2019).
