@@ -1,30 +1,9 @@
-# EU-REBRAND
+# drone-sdk-eu
 
-## What it does (plain words)
+EU rebrand of [mavlink/MAVSDK](https://github.com/mavlink/MAVSDK), a drone control SDK over MAVLink.
 
-uav-forge is an API and library for MAVLink compatible systems written in C++.
-
-## License found
-
-- SPDX id: BSD-3-Clause
-- Source: https://github.com/mavlink/MAVSDK/blob/main/LICENSE
-- Original license notice kept.
-
-## Changes made
-
-- Rebranded project name to uav-forge in README.
-- Added Dockerfile for building the project.
-- License kept as BSD-3-Clause.
-
-## What was NOT changed
-
-- Core implementation.
-- Original license text and author credits.
-
-## Upgrade test/build result
-
-Docker is not available in this environment, so the Dockerfile build was not run here. The Dockerfile uses the standard CMake build.
-
-## Buyer use case (sector archetype)
-
-Drone fleet integration for a civil inspection service.
+- Licence: BSD-3-Clause. Upstream licence and notices are kept.
+- Open source: yes. This fork is public and fully open source.
+- What the system does: gives C++, Python, Swift and other apps a stable API to fly MAVLink drones.
+- What changed: README title, intro and badges; this notice. Libraries, flags and public APIs are unchanged.
+- Buyer use case: EU drone app vendors need a maintained SDK for fleet, camera and mission control.
